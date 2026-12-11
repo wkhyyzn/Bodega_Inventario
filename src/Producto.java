@@ -46,10 +46,11 @@ public class Producto {
         this.stock = stock;
     }
 
-    private void validarCodigo(int codigo ) {
+    private void validarCodigo(int codigo) {
         if (codigo <= 0) throw new IllegalArgumentException("El codigo debe ser mayor a 0: " + codigo);
     }
-    private void validarPrecio(double precio ) {
+
+    private void validarPrecio(double precio) {
         if (precio <= 0) throw new IllegalArgumentException("El precio debe ser mayor a 0: " + precio);
     }
 
@@ -57,8 +58,13 @@ public class Producto {
         if (nombre == null || nombre.isBlank()) throw new IllegalArgumentException("El nombre no puede estar vacío");
     }
 
-    private void validarStock(int stock ) {
+    private void validarStock(int stock) {
         if (stock < 0) throw new IllegalArgumentException("El stock no puede ser negativo: " + stock);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("[%d] %s - S/ %.2f (stock: %d)", codigo, nombre, precio, stock);
     }
 }
 
