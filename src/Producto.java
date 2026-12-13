@@ -1,5 +1,5 @@
 public class Producto {
-    private int codigo;
+    private final int codigo;
     private String nombre;
     private double precio;
     private int stock;
@@ -65,6 +65,10 @@ public class Producto {
     @Override
     public String toString() {
         return String.format("[%d] %s - S/ %.2f (stock: %d)", codigo, nombre, precio, stock);
+    }
+
+    public boolean hayStock(){
+        return stock > 0 ;
     }
 }
 

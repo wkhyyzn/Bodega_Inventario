@@ -1,0 +1,28 @@
+import java.util.ArrayList;
+
+public class InventarioService {
+
+    private ArrayList<Producto> productos = new ArrayList<>();
+
+    public Producto buscarPorCodigo(int codigo) {
+        for (Producto p : productos) {
+            if (p.getCodigo() == codigo) {
+                return p;
+            }
+        }
+        return null;
+    }
+
+    public boolean agregar(Producto producto) {
+        if (existe(producto.getCodigo())) {
+            return false;
+        }
+        productos.add(producto);
+        return true;
+    }
+
+    public boolean existe(int codigo) {
+        return buscarPorCodigo(codigo) != null;
+    }
+
+}
