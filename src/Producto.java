@@ -1,3 +1,5 @@
+import java.util.Locale;
+
 public class Producto {
     private final int codigo;
     private String nombre;
@@ -64,7 +66,7 @@ public class Producto {
 
     @Override
     public String toString() {
-        return String.format("[%d] %s - S/ %.2f (stock: %d)", codigo, nombre, precio, stock);
+        return String.format(Locale.US,"[%d] %s - S/ %.2f (stock: %d)", codigo, nombre, precio, stock);
     }
 
     public boolean hayStock(){
