@@ -63,7 +63,7 @@ src/
 
 1. Clona el repositorio:
    ```
- [  git clone https://github.com/joseacunacorilla-a11y/bodega-inventario.git](https://github.com/wkhyyzn/Bodega_Inventario.git)
+    git clone https://github.com/joseacunacorilla-a11y/bodega-inventario.git](https://github.com/wkhyyzn/Bodega_Inventario.git
    ```
 2. Abre la carpeta del proyecto en tu IDE (por ejemplo, IntelliJ IDEA).
 3. Ejecuta la clase `Main.java`, ubicada en la carpeta `src`.
