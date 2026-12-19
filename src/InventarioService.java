@@ -25,4 +25,7 @@ public class InventarioService {
         return buscarPorCodigo(codigo) != null;
     }
 
+    public ArrayList<Producto> listar() {
+        return new ArrayList<>(productos);
+    }
 }

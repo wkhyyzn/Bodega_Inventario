@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.InputMismatchException;
 
@@ -12,7 +13,8 @@ public class Main {
             System.out.println("===== BODEGA =====");
             System.out.println("1. Agregar producto");
             System.out.println("2. Buscar producto");
-            System.out.println("3. Salir");
+            System.out.println("3. Listar productos");
+            System.out.println("4. Salir");
             System.out.println("Elige una opción:");
 
             try {
@@ -30,14 +32,17 @@ public class Main {
                     buscarProducto(sc, inventario);
                     break;
                 case 3:
+                    listarProductos(inventario);
+                    break;
+                case 4:
                     break;
                 default:
-                    System.out.println("Error: La opcion debe ser un numero (1/3)");
+                    System.out.println("Error: La opcion debe ser un numero (1/4)");
 
             }
 
 
-        } while (opcion != 3);
+        } while (opcion != 4);
         System.out.println("Cerrando programa..");
     }
 
@@ -74,6 +79,19 @@ public class Main {
         } catch (InputMismatchException e) {
             System.out.println("Error: El código debe ser un número!");
             sc.nextLine();
+        }
+    }
+
+    private static void listarProductos(InventarioService inventario) {
+        ArrayList<Producto> listaProductos = inventario.listar();
+        if (listaProductos.isEmpty()) {
+            System.out.println("No hay productos registrados!");
+        } else {
+            System.out.println("===== INVENTARIO =====");
+            for (Producto p : listaProductos) {
+                System.out.println(p);
+            }
+            System.out.println("Total: " + listaProductos.size() + " productos");
         }
     }
 }
