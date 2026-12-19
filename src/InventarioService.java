@@ -25,4 +25,8 @@ public class InventarioService {
         return buscarPorCodigo(codigo) != null;
     }
 
+    public int cantidadProductos() {
+        return productos.size();
+    }
+
 }

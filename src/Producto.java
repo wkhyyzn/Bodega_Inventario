@@ -72,5 +72,10 @@ public class Producto {
     public boolean hayStock(){
         return stock > 0 ;
     }
+
+    public boolean stockBajo (){
+        return stock < 5;
+    }
+
 }
 
