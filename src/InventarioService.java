@@ -2,7 +2,7 @@ import java.util.ArrayList;
 
 public class InventarioService {
 
-    private ArrayList<Producto> productos = new ArrayList<>();
+    private final ArrayList<Producto> productos = new ArrayList<>();
 
     public Producto buscarPorCodigo(int codigo) {
         for (Producto p : productos) {
@@ -23,10 +23,6 @@ public class InventarioService {
 
     public boolean existe(int codigo) {
         return buscarPorCodigo(codigo) != null;
-    }
-
-    public int cantidadProductos() {
-        return productos.size();
     }
 
 }
