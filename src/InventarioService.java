@@ -28,4 +28,14 @@ public class InventarioService {
     public ArrayList<Producto> listar() {
         return new ArrayList<>(productos);
     }
+
+    public boolean eliminar(int codigo){
+        Producto producto = buscarPorCodigo(codigo);
+        if (producto == null){
+            return false;
+        }
+        productos.remove(producto);
+        return true;
+    }
+
 }

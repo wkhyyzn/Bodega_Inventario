@@ -14,7 +14,8 @@ public class Main {
             System.out.println("1. Agregar producto");
             System.out.println("2. Buscar producto");
             System.out.println("3. Listar productos");
-            System.out.println("4. Salir");
+            System.out.println("4. Eliminar producto");
+            System.out.println("5. Salir");
             System.out.println("Elige una opción:");
 
             try {
@@ -35,14 +36,17 @@ public class Main {
                     listarProductos(inventario);
                     break;
                 case 4:
+                    eliminarProducto(sc, inventario);
+                    break;
+                case 5:
                     break;
                 default:
-                    System.out.println("Error: La opcion debe ser un numero (1/4)");
+                    System.out.println("Error: La opcion debe ser un numero (1/5)");
 
             }
 
 
-        } while (opcion != 4);
+        } while (opcion != 5);
         System.out.println("Cerrando programa..");
     }
 
@@ -92,6 +96,19 @@ public class Main {
                 System.out.println(p);
             }
             System.out.println("Total: " + listaProductos.size() + " productos");
+        }
+    }
+
+    private static void eliminarProducto(Scanner sc, InventarioService inventario){
+        try {
+            System.out.println("Ingrese el codigo del producto a eliminar: ");
+            int codigo = sc.nextInt();
+            if (inventario.eliminar(codigo)){
+                System.out.println("Se elimino el producto");
+            }else System.out.println("No se encontró un producto con ese código");
+        }catch (InputMismatchException e) {
+            System.out.println("Error: El código debe ser un número!");
+            sc.nextLine();
         }
     }
 }
