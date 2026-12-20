@@ -15,7 +15,8 @@ public class Main {
             System.out.println("2. Buscar producto");
             System.out.println("3. Listar productos");
             System.out.println("4. Eliminar producto");
-            System.out.println("5. Salir");
+            System.out.println("5. Reponer stock de producto");
+            System.out.println("6. Salir");
             System.out.println("Elige una opción:");
 
             try {
@@ -39,14 +40,17 @@ public class Main {
                     eliminarProducto(sc, inventario);
                     break;
                 case 5:
+                    reponerStock(sc, inventario);
+                    break;
+                case 6:
                     break;
                 default:
-                    System.out.println("Error: La opcion debe ser un numero (1/5)");
+                    System.out.println("Error: La opcion debe ser un numero (1/6)");
 
             }
 
 
-        } while (opcion != 5);
+        } while (opcion != 6);
         System.out.println("Cerrando programa..");
     }
 
@@ -99,16 +103,35 @@ public class Main {
         }
     }
 
-    private static void eliminarProducto(Scanner sc, InventarioService inventario){
+    private static void eliminarProducto(Scanner sc, InventarioService inventario) {
         try {
             System.out.println("Ingrese el codigo del producto a eliminar: ");
             int codigo = sc.nextInt();
-            if (inventario.eliminar(codigo)){
+            if (inventario.eliminar(codigo)) {
                 System.out.println("Se elimino el producto");
-            }else System.out.println("No se encontró un producto con ese código");
-        }catch (InputMismatchException e) {
+            } else System.out.println("No se encontró un producto con ese código");
+        } catch (InputMismatchException e) {
             System.out.println("Error: El código debe ser un número!");
             sc.nextLine();
         }
+    }
+
+    private static void reponerStock(Scanner sc, InventarioService inventario) {
+        try {
+            System.out.println("Ingrese el codigo del producto a reponer stock: ");
+            int codigo = sc.nextInt();
+            System.out.println("Ingrese el stock a reponer: ");
+            int cantidad = sc.nextInt();
+            if (inventario.reponerStock(codigo, cantidad)) {
+                System.out.println("Stock actualizado!");
+                System.out.println(inventario.buscarPorCodigo(codigo).toString());
+            } else System.out.println("No se encontró un producto con ese código");
+        } catch (InputMismatchException e) {
+            System.out.println("Error: El código y la cantidad deben ser números");
+            sc.nextLine();
+        } catch (IllegalArgumentException e){
+            System.out.println("Error: " + e.getMessage());
+        }
+
     }
 }

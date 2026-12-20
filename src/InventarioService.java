@@ -38,4 +38,12 @@ public class InventarioService {
         return true;
     }
 
+    public boolean reponerStock(int codigo, int cantidad){
+        Producto producto = buscarPorCodigo(codigo);
+        if (producto == null){
+            return false;
+        }
+        producto.reponerStock(cantidad);
+        return true;
+    }
 }

@@ -77,6 +77,11 @@ public class Producto {
         return stock < 5;
     }
 
-
+    public void reponerStock(int cantidad){
+        if (cantidad <= 0){
+            throw new IllegalArgumentException("La cantidad a reponer debe ser mayor a 0");
+        }
+        this.stock = cantidad + getStock();
+    }
 }
 
