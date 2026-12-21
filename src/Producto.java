@@ -66,22 +66,32 @@ public class Producto {
 
     @Override
     public String toString() {
-        return String.format(Locale.US,"[%d] %s - S/ %.2f (stock: %d)", codigo, nombre, precio, stock);
+        return String.format(Locale.US, "[%d] %s - S/ %.2f (stock: %d)", codigo, nombre, precio, stock);
     }
 
-    public boolean hayStock(){
-        return stock > 0 ;
+    public boolean hayStock() {
+        return stock > 0;
     }
 
-    public boolean stockBajo (){
+    public boolean stockBajo() {
         return stock < 5;
     }
 
-    public void reponerStock(int cantidad){
-        if (cantidad <= 0){
+    public void reponerStock(int cantidad) {
+        if (cantidad <= 0) {
             throw new IllegalArgumentException("La cantidad a reponer debe ser mayor a 0");
         }
         this.stock = cantidad + getStock();
+    }
+
+    public void descontarStock(int cantidad) {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor a 0");
+        }
+        if (cantidad > getStock()) {
+            throw new IllegalArgumentException("Stock insuficiente. Disponible: " + getStock());
+        }
+        this.stock = getStock() - cantidad;
     }
 }
 

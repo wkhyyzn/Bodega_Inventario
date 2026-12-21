@@ -16,7 +16,8 @@ public class Main {
             System.out.println("3. Listar productos");
             System.out.println("4. Eliminar producto");
             System.out.println("5. Reponer stock de producto");
-            System.out.println("6. Salir");
+            System.out.println("6. Vender producto");
+            System.out.println("7. Salir");
             System.out.println("Elige una opción:");
 
             try {
@@ -43,14 +44,17 @@ public class Main {
                     reponerStock(sc, inventario);
                     break;
                 case 6:
+                    venderProducto(sc, inventario);
+                    break;
+                case 7:
                     break;
                 default:
-                    System.out.println("Error: La opcion debe ser un numero (1/6)");
+                    System.out.println("Error: La opcion debe ser un numero (1/7)");
 
             }
 
 
-        } while (opcion != 6);
+        } while (opcion != 7);
         System.out.println("Cerrando programa..");
     }
 
@@ -129,9 +133,34 @@ public class Main {
         } catch (InputMismatchException e) {
             System.out.println("Error: El código y la cantidad deben ser números");
             sc.nextLine();
-        } catch (IllegalArgumentException e){
+        } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
         }
+    }
 
+    private static void venderProducto(Scanner sc, InventarioService inventario) {
+        try {
+            System.out.println("Ingrese el codigo del producto a vender: ");
+            int codigo = sc.nextInt();
+            System.out.println("Ingrese la cantidad a vender: ");
+            int cantidad = sc.nextInt();
+            Venta venta = inventario.vender(codigo, cantidad);
+            if (venta == null) {
+                System.out.println("No se encontro producto con ese codigo");
+            } else{
+                System.out.println("Venta registrada: " + venta);
+                Producto producto = venta.getProducto();
+                if (producto.stockBajo()) {
+                    System.out.println("Atención: quedan " + producto.getStock() + " unidades de " + producto.getNombre());
+                }
+
+            }
+
+        } catch (InputMismatchException e) {
+            System.out.println("Error: El código y la cantidad deben ser números");
+            sc.nextLine();
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 }

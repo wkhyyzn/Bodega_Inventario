@@ -4,6 +4,8 @@ public class InventarioService {
 
     private final ArrayList<Producto> productos = new ArrayList<>();
 
+    private final ArrayList<Venta> ventas = new ArrayList<>();
+
     public Producto buscarPorCodigo(int codigo) {
         for (Producto p : productos) {
             if (p.getCodigo() == codigo) {
@@ -45,5 +47,16 @@ public class InventarioService {
         }
         producto.reponerStock(cantidad);
         return true;
+    }
+
+    public Venta vender(int codigo, int cantidad) {
+        Producto producto = buscarPorCodigo(codigo);
+        if (producto == null) {
+            return null;
+        }
+        producto.descontarStock(cantidad);
+        Venta venta = new Venta(producto, cantidad);
+        ventas.add(venta);
+        return venta;
     }
 }
