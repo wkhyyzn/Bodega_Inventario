@@ -89,7 +89,7 @@ public class Producto {
             throw new IllegalArgumentException("La cantidad debe ser mayor a 0");
         }
         if (cantidad > getStock()) {
-            throw new IllegalArgumentException("Stock insuficiente. Disponible: " + getStock());
+            throw new StockInsuficienteException("Stock insuficiente. Disponible: " + getStock());
         }
         this.stock = getStock() - cantidad;
     }

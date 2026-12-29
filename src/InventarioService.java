@@ -59,4 +59,16 @@ public class InventarioService {
         ventas.add(venta);
         return venta;
     }
+
+    public ArrayList<Venta> listarVentas(){
+        return new ArrayList<>(ventas);
+    }
+
+    public double calcularTotalVendido (){
+        double suma = 0;
+        for (Venta v : ventas){
+            suma += v.getTotal();
+        }
+        return suma;
+    }
 }

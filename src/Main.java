@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.Scanner;
 import java.util.InputMismatchException;
 
@@ -17,7 +18,8 @@ public class Main {
             System.out.println("4. Eliminar producto");
             System.out.println("5. Reponer stock de producto");
             System.out.println("6. Vender producto");
-            System.out.println("7. Salir");
+            System.out.println("7. Listar ventas");
+            System.out.println("8. Salir");
             System.out.println("Elige una opción:");
 
             try {
@@ -47,14 +49,17 @@ public class Main {
                     venderProducto(sc, inventario);
                     break;
                 case 7:
+                    reporteVentas(inventario);
+                    break;
+                case 8:
                     break;
                 default:
-                    System.out.println("Error: La opcion debe ser un numero (1/7)");
+                    System.out.println("Error: La opcion debe ser un numero (1/8)");
 
             }
 
 
-        } while (opcion != 7);
+        } while (opcion != 8);
         System.out.println("Cerrando programa..");
     }
 
@@ -161,6 +166,22 @@ public class Main {
             sc.nextLine();
         } catch (IllegalArgumentException e) {
             System.out.println("Error: " + e.getMessage());
+        } catch (StockInsuficienteException e){
+            System.out.println("No se pudo vender: " + e.getMessage());
+        }
+    }
+
+    private static void reporteVentas(InventarioService inventario){
+        ArrayList<Venta> ventas = inventario.listarVentas();
+        if (ventas.isEmpty()){
+            System.out.println("No hay ventas registradas");
+        }else{
+            System.out.println("===== REPORTE DE VENTAS =====");
+            for (Venta v : ventas){
+                System.out.println(v);
+            }
+            System.out.println("Total de ventas: " + ventas.size());
+            System.out.println(String.format(Locale.US, "Total vendido: S/ %.2f", inventario.calcularTotalVendido()));
         }
     }
 }
