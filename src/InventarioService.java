@@ -2,24 +2,23 @@ import java.util.ArrayList;
 
 public class InventarioService {
 
-    private final ArrayList<Producto> productos = new ArrayList<>();
+    private final ProductoRepository repositorio;
 
     private final ArrayList<Venta> ventas = new ArrayList<>();
 
+    public InventarioService(ProductoRepository repositorio) {
+        this.repositorio = repositorio;
+    }
+
     public Producto buscarPorCodigo(int codigo) {
-        for (Producto p : productos) {
-            if (p.getCodigo() == codigo) {
-                return p;
-            }
-        }
-        return null;
+        return repositorio.buscarPorCodigo(codigo);
     }
 
     public boolean agregar(Producto producto) {
         if (existe(producto.getCodigo())) {
             return false;
         }
-        productos.add(producto);
+        repositorio.agregar(producto);
         return true;
     }
 
@@ -28,7 +27,7 @@ public class InventarioService {
     }
 
     public ArrayList<Producto> listar() {
-        return new ArrayList<>(productos);
+        return repositorio.listar();
     }
 
     public boolean eliminar(int codigo){
@@ -36,7 +35,7 @@ public class InventarioService {
         if (producto == null){
             return false;
         }
-        productos.remove(producto);
+        repositorio.eliminar(producto);
         return true;
     }
 

@@ -6,7 +6,7 @@ import java.util.InputMismatchException;
 public class Main {
     public static void main(String[] args) {
 
-        InventarioService inventario = new InventarioService();
+        InventarioService inventario = new InventarioService(new ProductoRepositoryMemoria());
         Scanner sc = new Scanner(System.in);
         int opcion;
 
